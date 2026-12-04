@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<main class="auth-wrapper">
+    <div class="card auth-card center">
+        <h1 th:text="'Welcome, ' + ${fullName} + '!'">Welcome!</h1>
+        <p class="muted">You are logged in.</p>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-block">Logout</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

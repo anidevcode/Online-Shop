@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | ShopEasy'">ShopEasy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:fragment="navbar" class="navbar">
+    <a th:href="@{/}" class="brand">🛒 ShopEasy</a>
+    <nav>
+        <span sec:authorize="isAuthenticated()" class="muted" sec:authentication="name">user</span>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="inline">
+            <button type="submit" class="btn btn-link">Logout</button>
+        </form>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Login</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/register}" class="btn btn-small">Register</a>
+    </nav>
+</header>
+<div th:fragment="flash">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+</div>
+</body>
+</html>

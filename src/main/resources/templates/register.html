@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}"></head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<main class="auth-wrapper">
+    <div class="card auth-card">
+        <h1>Create account</h1>
+        <p class="muted">Sign up to start shopping</p>
+
+        <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" th:field="*{fullName}" th:errorclass="invalid">
+            <div class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" th:errorclass="invalid">
+            <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" th:errorclass="invalid">
+            <div class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+            <label for="confirmPassword">Confirm password</label>
+            <input type="password" id="confirmPassword" th:field="*{confirmPassword}" th:errorclass="invalid">
+            <div class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+
+            <button type="submit" class="btn btn-block">Register</button>
+        </form>
+        <p class="center">Already have an account? <a th:href="@{/login}">Log in</a></p>
+    </div>
+</main>
+</body>
+</html>

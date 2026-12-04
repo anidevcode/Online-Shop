@@ -21,6 +21,25 @@ Open http://localhost:8080
 | `/` | Welcome page, only for logged-in users |
 | `POST /logout` | Logs out |
 
+## Run with Docker
+You only need Docker installed (no Java or Maven on your machine).
+```
+docker compose up -d --build
+```
+Open http://localhost:8080. Registered users are kept in the `shop-data` volume, so they survive restarts.
+
+| Command | What it does |
+|---|---|
+| `docker compose logs -f` | Follow the app logs |
+| `docker compose down` | Stop the app (data is kept) |
+| `docker compose down -v` | Stop and **delete** all users |
+
+Without compose:
+```
+docker build -t online-shop .
+docker run -d -p 8080:8080 -v shop-data:/app/data --name online-shop online-shop
+```
+
 ## How it works
 1. **Register** – `AuthController` checks the form (required fields, valid email, 6–72 char password,
    passwords match, email not already used). `UserService` saves the user with a BCrypt hash.

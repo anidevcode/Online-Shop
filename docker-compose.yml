@@ -1,0 +1,13 @@
+services:
+  online-shop:
+    build: .
+    image: online-shop:latest
+    container_name: online-shop
+    ports:
+      - "8080:8080"
+    volumes:
+      - shop-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  shop-data:
